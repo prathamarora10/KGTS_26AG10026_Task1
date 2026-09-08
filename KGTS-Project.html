@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pratham Arora — Patty</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy-deep:#0a1526;
+    --navy:#12213d;
+    --navy-soft:#1c3157;
+    --gold:#c9a24b;
+    --gold-soft:#e4c87a;
+    --paper:#faf8f3;
+    --paper-dim:#f2efe6;
+    --ink:#1b2130;
+    --muted:#666f80;
+    --line:#e3dfd3;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    font-family:'Inter', sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  h1,h2,h3,.display{
+    font-family:'Space Grotesk', sans-serif;
+  }
+
+  a{color:inherit;}
+
+  .layout{
+    display:grid;
+    grid-template-columns:320px 1fr;
+    min-height:100vh;
+  }
+
+  /* ---------- SIDEBAR ---------- */
+
+  .sidebar{
+    background:
+      linear-gradient(45deg, rgba(255,255,255,0.025) 25%, transparent 25%),
+      linear-gradient(-45deg, rgba(255,255,255,0.025) 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, rgba(255,255,255,0.025) 75%),
+      linear-gradient(-45deg, transparent 75%, rgba(255,255,255,0.025) 75%),
+      linear-gradient(180deg, var(--navy-deep), var(--navy) 55%, var(--navy-soft));
+    background-size:44px 44px, 44px 44px, 44px 44px, 44px 44px, 100% 100%;
+    background-position:0 0, 0 22px, 22px -22px, -22px 0px, 0 0;
+    color:var(--paper);
+    position:sticky;
+    top:0;
+    height:100vh;
+    padding:48px 36px;
+    display:flex;
+    flex-direction:column;
+    overflow-y:auto;
+  }
+
+  .knight-mark{
+    position:absolute;
+    font-size:340px;
+    line-height:1;
+    color:rgba(255,255,255,0.035);
+    right:-70px;
+    bottom:-40px;
+    pointer-events:none;
+    user-select:none;
+  }
+
+  .photo-slot{
+    width:112px;
+    height:112px;
+    border-radius:50%;
+    border:1.5px dashed rgba(228,200,122,0.55);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:11px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:rgba(250,248,243,0.45);
+    text-align:center;
+    margin-bottom:28px;
+  }
+
+  .sb-name{
+    font-size:28px;
+    font-weight:600;
+    letter-spacing:-0.01em;
+  }
+
+  .sb-nick{
+    font-size:14px;
+    color:var(--gold-soft);
+    font-weight:500;
+    margin-top:4px;
+    letter-spacing:0.02em;
+  }
+
+  .sb-tagline{
+    margin-top:16px;
+    font-size:13px;
+    color:rgba(250,248,243,0.7);
+    line-height:1.8;
+    letter-spacing:0.01em;
+  }
+
+  .sb-tagline span{
+    color:var(--gold-soft);
+  }
+
+  .sb-divider{
+    width:32px;
+    height:2px;
+    background:var(--gold);
+    margin:26px 0;
+  }
+
+  nav.sb-nav{
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+    font-size:13.5px;
+  }
+
+  nav.sb-nav a{
+    text-decoration:none;
+    color:rgba(250,248,243,0.62);
+    transition:color 0.2s ease, padding-left 0.2s ease;
+    padding-left:0;
+    position:relative;
+  }
+
+  nav.sb-nav a:hover, nav.sb-nav a:focus-visible{
+    color:var(--gold-soft);
+    padding-left:6px;
+    outline:none;
+  }
+
+  .sb-bottom{
+    margin-top:auto;
+    padding-top:36px;
+    font-size:12.5px;
+    color:rgba(250,248,243,0.55);
+  }
+
+  .sb-bottom .label{
+    text-transform:uppercase;
+    letter-spacing:0.1em;
+    font-size:10.5px;
+    color:rgba(228,200,122,0.7);
+    margin-bottom:10px;
+  }
+
+  .sb-bottom a{
+    display:block;
+    text-decoration:none;
+    margin-bottom:6px;
+    word-break:break-word;
+  }
+
+  .sb-bottom a:hover{color:var(--gold-soft);}
+
+  .sb-base{
+    margin-top:20px;
+    font-size:11px;
+    color:rgba(250,248,243,0.35);
+    letter-spacing:0.03em;
+  }
+
+  /* ---------- MAIN ---------- */
+
+  main{
+    padding:64px 80px 90px;
+    max-width:1040px;
+  }
+
+  section{
+    margin-bottom:80px;
+    scroll-margin-top:40px;
+  }
+
+  .eyebrow{
+    text-transform:uppercase;
+    letter-spacing:0.16em;
+    font-size:11px;
+    color:var(--gold);
+    font-weight:700;
+    margin-bottom:8px;
+  }
+
+  h2.sec-title{
+    font-size:34px;
+    font-weight:700;
+    color:var(--navy-deep);
+    margin-bottom:26px;
+    letter-spacing:-0.015em;
+    line-height:1.15;
+  }
+
+  p{
+    font-size:15.5px;
+    color:#5a6274;
+    margin-bottom:14px;
+    max-width:680px;
+  }
+
+  p:last-child{margin-bottom:0;}
+
+  .lede{
+    font-size:17px;
+    color:#5a6274;
+  }
+
+  .lede strong{color:var(--navy-deep);}
+
+  /* ---------- key points strip ---------- */
+
+  .key-points{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    margin-bottom:26px;
+    max-width:760px;
+  }
+
+  .kp-item{
+    display:flex;
+    gap:12px;
+    align-items:flex-start;
+    font-size:14.5px;
+    color:var(--navy);
+    line-height:1.55;
+  }
+
+  .kp-mark{
+    flex-shrink:0;
+    width:22px;
+    height:22px;
+    border-radius:50%;
+    background:var(--navy-deep);
+    color:var(--gold-soft);
+    font-size:12px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:700;
+    margin-top:1px;
+  }
+
+  .kp-item b{
+    color:var(--navy-deep);
+    font-weight:700;
+  }
+
+  .more-toggle{
+    margin-top:18px;
+  }
+
+  .more-toggle summary{
+    cursor:pointer;
+    font-size:12.5px;
+    font-weight:700;
+    color:var(--navy-deep);
+    background:rgba(201,162,75,0.18);
+    border:1px solid var(--gold);
+    padding:7px 14px;
+    border-radius:20px;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    list-style:none;
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    transition:background 0.2s ease, transform 0.15s ease;
+  }
+
+  .more-toggle summary:hover{
+    background:rgba(201,162,75,0.32);
+  }
+
+  .more-toggle summary:active{
+    transform:scale(0.98);
+  }
+
+  .more-toggle summary::-webkit-details-marker{display:none;}
+
+  .more-toggle .see-less{display:none;}
+  .more-toggle[open] .see-more{display:none;}
+  .more-toggle[open] .see-less{display:inline;}
+
+  .more-toggle .story{
+    margin-top:14px;
+    padding-left:2px;
+  }
+
+  /* quick facts strip */
+  .facts-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:24px;
+  }
+
+  .fact-chip{
+    border:1px solid var(--line);
+    background:var(--paper-dim);
+    padding:7px 14px;
+    border-radius:20px;
+    font-size:12.5px;
+    color:var(--muted);
+    font-weight:500;
+  }
+
+  .fact-chip b{color:var(--navy);font-weight:600;}
+
+  /* skill groups */
+  .skill-block{
+    margin-top:26px;
+    padding-top:22px;
+    border-top:1px solid var(--line);
+  }
+
+  .skill-block .sk-label{
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:0.1em;
+    color:var(--muted);
+    margin-bottom:10px;
+  }
+
+  .pill-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+
+  .pill{
+    font-size:12.5px;
+    padding:5px 12px;
+    border-radius:4px;
+    background:var(--navy-deep);
+    color:var(--gold-soft);
+    font-weight:500;
+  }
+
+  .pill.alt{
+    background:transparent;
+    border:1px solid var(--line);
+    color:var(--navy);
+  }
+
+  /* priority list for why tech team */
+  .priority{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    flex-wrap:wrap;
+    margin:22px 0 4px;
+    font-family:'Space Grotesk', sans-serif;
+    font-size:14px;
+  }
+
+  .priority .step{
+    background:var(--paper-dim);
+    border:1px solid var(--line);
+    padding:8px 14px;
+    border-radius:6px;
+    color:var(--navy-deep);
+    font-weight:600;
+  }
+
+  .priority .arrow{color:var(--gold);font-weight:700;}
+
+  /* chess stat block */
+  .stat-row{
+    display:flex;
+    gap:40px;
+    align-items:baseline;
+    margin:26px 0 30px;
+    padding:26px 28px;
+    background:var(--navy-deep);
+    border-radius:8px;
+    color:var(--paper);
+    flex-wrap:wrap;
+  }
+
+  .stat-num{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:52px;
+    font-weight:700;
+    color:var(--gold-soft);
+    line-height:1;
+  }
+
+  .stat-label{
+    font-size:12.5px;
+    color:rgba(250,248,243,0.65);
+    max-width:160px;
+    line-height:1.5;
+  }
+
+  .quote-block{
+    border-left:3px solid var(--gold);
+    padding:4px 0 4px 20px;
+    margin:24px 0;
+    font-style:italic;
+    color:var(--navy-deep);
+    font-size:16px;
+  }
+
+  .game-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));
+    gap:16px;
+    margin-top:24px;
+    max-width:900px;
+  }
+
+  .game-card{
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:16px 18px;
+    background:#fff;
+  }
+
+  .game-card .g-title{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:600;
+    font-size:14.5px;
+    color:var(--navy-deep);
+    margin-bottom:6px;
+  }
+
+  .game-card p{
+    font-size:13.5px;
+    margin-bottom:0;
+    color:var(--muted);
+  }
+
+  /* hobby list */
+  .hobby-list{
+    margin-top:24px;
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+  }
+
+  .hobby-item{
+    display:flex;
+    gap:16px;
+    align-items:flex-start;
+    padding-bottom:18px;
+    border-bottom:1px solid var(--line);
+  }
+
+  .hobby-item:last-child{border-bottom:none;padding-bottom:0;}
+
+  .hobby-mark{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700;
+    color:var(--gold);
+    font-size:13px;
+    min-width:26px;
+  }
+
+  .hobby-text .h-title{
+    font-weight:600;
+    color:var(--navy-deep);
+    font-size:14.5px;
+    margin-bottom:3px;
+  }
+
+  .hobby-text p{
+    font-size:13.5px;
+    color:var(--muted);
+    margin-bottom:0;
+  }
+
+  /* off the board */
+  .fact-list{
+    margin-top:24px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));
+    gap:14px;
+    max-width:900px;
+  }
+
+  .fact-card{
+    background:var(--paper-dim);
+    border-radius:8px;
+    padding:16px 18px;
+    font-size:13.5px;
+    color:#39404e;
+  }
+
+  .fact-card .fc-h{
+    font-weight:600;
+    color:var(--navy-deep);
+    font-size:12.5px;
+    text-transform:uppercase;
+    letter-spacing:0.05em;
+    margin-bottom:6px;
+  }
+
+  .motto-block{
+    margin-top:30px;
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+  }
+
+  .motto{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:15px;
+    color:var(--navy-deep);
+    padding:14px 18px;
+    border:1px solid var(--line);
+    border-left:3px solid var(--gold);
+    border-radius:4px;
+    background:#fff;
+  }
+
+  footer{
+    padding:40px 72px 60px;
+    max-width:760px;
+    border-top:1px solid var(--line);
+  }
+
+  footer p{
+    font-size:13px;
+    color:var(--muted);
+  }
+
+  footer .fname{
+    font-family:'Space Grotesk', sans-serif;
+    color:var(--navy-deep);
+    font-weight:600;
+    font-size:14px;
+    margin-bottom:6px;
+  }
+
+  /* focus visibility */
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--gold);
+    outline-offset:2px;
+  }
+
+  @media (max-width: 880px){
+    .layout{grid-template-columns:1fr;}
+    .sidebar{
+      position:relative;
+      height:auto;
+      padding:36px 28px;
+    }
+    main{padding:48px 26px 70px;}
+    footer{padding:32px 26px 48px;}
+    .game-grid, .fact-list{grid-template-columns:1fr;}
+    .knight-mark{display:none;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    nav.sb-nav a{transition:none;}
+  }
+</style>
+</head>
+<body>
+
+<div class="layout">
+
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="sidebar">
+    <span class="knight-mark">&#9822;</span>
+
+    <div class="photo-slot">Photo<br>coming soon</div>
+
+    <div class="sb-name">Pratham Arora</div>
+    <div class="sb-nick">"Patty"</div>
+    <div class="sb-tagline"><span>Vibe coder.</span> Chess player. Music lover. Builder. Explorer.</div>
+
+    <div class="sb-divider"></div>
+
+    <nav class="sb-nav">
+      <a href="#intro">Introduction</a>
+      <a href="#why-team">Why the Tech Team</a>
+      <a href="#chess">Chess &amp; Games</a>
+      <a href="#beyond">Beyond the Board</a>
+      <a href="#off-the-board">Off the Board</a>
+    </nav>
+
+    <div class="sb-bottom">
+      <div class="label">Contact</div>
+      <a href="mailto:swedish.pratham@gmail.com">swedish.pratham@gmail.com</a>
+      <a href="tel:+917339813779">+91 73398 13779</a>
+      <div class="sb-base">Suratgarh, Rajasthan &middot; IIT Kharagpur</div>
+    </div>
+  </aside>
+
+  <!-- ================= MAIN ================= -->
+  <main>
+
+    <section id="intro">
+      <div class="eyebrow">Introduction</div>
+      <h2 class="sec-title">A little about me</h2>
+
+      <div class="key-points">
+        <div class="kp-item"><span class="kp-mark">1</span><span><b>I'm Pratham Arora</b> &mdash; most people call me Patty.</span></div>
+        <div class="kp-item"><span class="kp-mark">2</span><span>First-year, <b>Agriculture &amp; Food Engineering, IIT Kharagpur</b> &mdash; but maths and computers hold most of my attention.</span></div>
+        <div class="kp-item"><span class="kp-mark">3</span><span>Raised in <b>Suratgarh, Rajasthan</b>; two years of JEE prep got me here.</span></div>
+        <div class="kp-item"><span class="kp-mark">4</span><span><b>Coding since Grade 6</b> &mdash; maths I love by choice, not elimination.</span></div>
+      </div>
+
+      <div class="facts-row">
+        <div class="fact-chip">📍 <b>Suratgarh, Rajasthan</b></div>
+        <div class="fact-chip">🎓 <b>Agri &amp; Food Engg.</b> &middot; 1st Year</div>
+        <div class="fact-chip">∑ Favourite subject: <b>Maths</b></div>
+        <div class="fact-chip">Coding since <b>Grade 6</b></div>
+      </div>
+
+      <details class="more-toggle">
+        <summary><span class="see-more">+ Read the full story</span><span class="see-less">− Hide</span></summary>
+        <div class="story">
+          <p class="lede"><strong>I'm Pratham Arora</strong> &mdash; most people call me <strong>Patty</strong>. I'm a first-year undergraduate in Agriculture and Food Engineering at IIT Kharagpur, though it's mathematics and computers that hold most of my attention day to day.</p>
+          <p>I was raised in Suratgarh, Rajasthan, and spent two years preparing for JEE before landing here. Maths was never a subject I chose by process of elimination &mdash; it's one I genuinely love. Programming entered the picture even earlier, back in 6th grade, and has stayed a constant ever since. Somewhere between mathematics, code, chess, and music, I'm happiest exploring where these worlds overlap &mdash; an AI experiment set to a rhythm, a puzzle that resolves like an equation.</p>
+        </div>
+      </details>
+
+      <div class="skill-block">
+        <div class="sk-label">Languages &amp; Tools</div>
+        <div class="pill-row">
+          <span class="pill">JavaScript</span>
+          <span class="pill">C++</span>
+          <span class="pill">Python</span>
+          <span class="pill alt">VS Code</span>
+          <span class="pill alt">PyCharm</span>
+          <span class="pill alt">React Native</span>
+        </div>
+      </div>
+
+      <div class="skill-block">
+        <div class="sk-label">Exploring in AI</div>
+        <div class="pill-row">
+          <span class="pill">Claude</span>
+          <span class="pill alt">Perplexity</span>
+          <span class="pill alt">Higgsfield</span>
+          <span class="pill alt">Vapi</span>
+          <span class="pill alt">Emergent</span>
+        </div>
+      </div>
+
+      <div class="skill-block">
+        <div class="sk-label">Built so far</div>
+        <p><b style="color:var(--navy-deep)">40+ projects</b> &mdash; from full applications with servers and API integrations, to small experiments: a Newton's cradle simulated with real physics, a file sorter, a maze, and the offline-mode dinosaur runner everyone's played at least once.</p>
+      </div>
+    </section>
+
+    <section id="why-team">
+      <div class="eyebrow">Motivation</div>
+      <h2 class="sec-title">Why the Tech Team</h2>
+
+      <div class="key-points">
+        <div class="kp-item"><span class="kp-mark">1</span><span>What pulled me in was the <b>campus treasure hunt itself</b> &mdash; exhausting, but unforgettable.</span></div>
+        <div class="kp-item"><span class="kp-mark">2</span><span>I love how the team blends <b>games with mathematical puzzles</b> &mdash; I want to help make it, not just attend it.</span></div>
+        <div class="kp-item"><span class="kp-mark">3</span><span>3&ndash;4 school hackathons (via WhitehatJr) gave me an early, if imperfect, first taste of competitive building.</span></div>
+        <div class="kp-item"><span class="kp-mark">4</span><span>What excites me most right now: <b>AI as interactive intelligence</b> &mdash; computers first pulled me into coding, AI is what fascinates me now.</span></div>
+      </div>
+
+      <p style="max-width:680px;">Where I'd like to contribute, in order of preference:</p>
+      <div class="priority">
+        <span class="step">Development</span>
+        <span class="arrow">&rarr;</span>
+        <span class="step">Backend</span>
+        <span class="arrow">&rarr;</span>
+        <span class="step">Puzzle Design</span>
+        <span class="arrow">&rarr;</span>
+        <span class="step">Event Tech</span>
+      </div>
+
+      <details class="more-toggle">
+        <summary><span class="see-more">+ Read the full story</span><span class="see-less">− Hide</span></summary>
+        <div class="story">
+          <p>What drew me to the Tech Team wasn't a pitch &mdash; it was the campus treasure hunt itself. Exhausting, certainly, but the kind of exhausting that leaves you wanting to be part of the next one. The blend of games and mathematical puzzles the team builds felt like exactly the sort of thing worth <em>making</em>, not just attending.</p>
+          <p>I'm still mapping out where each part of tech fits me best, but I've laid out my order of preference above. Three or four hackathons back in school, run through a WhitehatJr program, gave me an early &mdash; if imperfect &mdash; first taste of competitive building. Enough to know I want sharper, better rounds ahead.</p>
+          <p>Lately, what fascinates me most about tech is AI itself: not simply as a tool, but as a kind of interactive intelligence, operating on principles that might one day get closer to thinking the way we do. It was computers that first pulled me into coding &mdash; AI is what holds that same pull now.</p>
+        </div>
+      </details>
+    </section>
+
+    <section id="chess">
+      <div class="eyebrow">Favourite Strategy Game</div>
+      <h2 class="sec-title">Chess &amp; Games</h2>
+
+      <div class="stat-row">
+        <div class="stat-num">200</div>
+        <div class="stat-label">consecutive days on my chess streak &mdash; and counting, with sights set on playing at a higher level.</div>
+      </div>
+
+      <div class="key-points">
+        <div class="kp-item"><span class="kp-mark">1</span><span>Started playing in <b>3rd/4th grade</b>, taught by my grandfather &mdash; just for fun back then.</span></div>
+        <div class="kp-item"><span class="kp-mark">2</span><span>The <b>real interest sparked in Class 11</b> &mdash; I've played to learn and improve ever since.</span></div>
+        <div class="kp-item"><span class="kp-mark">3</span><span>Hooked on the fact that <b>no two games ever play out the same way</b>.</span></div>
+        <div class="kp-item"><span class="kp-mark">4</span><span>My favourite memory: the games I played with my grandfather &mdash; unmatched, still.</span></div>
+      </div>
+
+      <div class="quote-block">
+        "Change the rules, change the pieces &mdash; chess would still be chess. It's almost as if it was destined to be made and played by us."
+      </div>
+
+      <details class="more-toggle">
+        <summary><span class="see-more">+ Read the full story</span><span class="see-less">− Hide</span></summary>
+        <div class="story">
+          <p>I played my first game of chess in 3rd or 4th grade, taught by my grandfather. It stayed a game I played purely for fun until 11th grade, when the real interest kicked in &mdash; from that point on, I've played to learn and improve, not just to pass the time.</p>
+          <p>What keeps me hooked is the sheer uniqueness of it &mdash; the near-impossibility of two games ever playing out the same way, the competitive edge, and the quiet theatre of king, queen, rook, knight, and bishop. I also know the very specific feeling of realising a blunder the instant after making it, and the small, silent hope that my opponent doesn't notice. If one memory stands out above the rest, though, it's the games I played with my grandfather &mdash; the naivety, the curiosity, and the fun of it all remain unmatched.</p>
+        </div>
+      </details>
+
+      <div class="game-grid">
+        <div class="game-card">
+          <div class="g-title">Battleship</div>
+          <p>A long-standing favourite on the board.</p>
+        </div>
+        <div class="game-card">
+          <div class="g-title">Z Survivor</div>
+          <p>A recent discovery &mdash; strategy, shooting, and survival with great graphics. Close to his idea of a perfect game.</p>
+        </div>
+        <div class="game-card">
+          <div class="g-title">Ludo &amp; Cards</div>
+          <p>Reserved for rare full-cousin gatherings &mdash; family time that peaked during the COVID years.</p>
+        </div>
+        <div class="game-card">
+          <div class="g-title">FIFA &amp; WWE</div>
+          <p>Regular matches with my brother, who's grown from a kid I looked after into something closer to a close friend.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="beyond">
+      <div class="eyebrow">Interests</div>
+      <h2 class="sec-title">Beyond the Board</h2>
+
+      <div class="hobby-list">
+        <div class="hobby-item">
+          <div class="hobby-mark">01</div>
+          <div class="hobby-text">
+            <div class="h-title">Certified foodie</div>
+            <p>I've worked my way through nearly every canteen on campus since arriving &mdash; an unofficial ranking is very much in progress.</p>
+          </div>
+        </div>
+        <div class="hobby-item">
+          <div class="hobby-mark">02</div>
+          <div class="hobby-text">
+            <div class="h-title">Table tennis</div>
+            <p>I reached the quarter-finals at the district level in 9th grade.</p>
+          </div>
+        </div>
+        <div class="hobby-item">
+          <div class="hobby-mark">03</div>
+          <div class="hobby-text">
+            <div class="h-title">Ambivert, always exploring</div>
+            <p>I genuinely enjoy meeting new people &mdash; and being at a place like IIT KGP has made that easy to keep doing.</p>
+          </div>
+        </div>
+        <div class="hobby-item">
+          <div class="hobby-mark">04</div>
+          <div class="hobby-text">
+            <div class="h-title">Currently working on</div>
+            <p>Restarting my C++ fundamentals, a 3-month AI/ML course for skills and teamwork experience, early days on the guitar, and building a gym habit.</p>
+          </div>
+        </div>
+        <div class="hobby-item">
+          <div class="hobby-mark">05</div>
+          <div class="hobby-text">
+            <div class="h-title">Night owl</div>
+            <p>My day winds down around 1&ndash;2 AM &mdash; which is usually when my real focus, courses, and practice begin.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="off-the-board">
+      <div class="eyebrow">A Little Extra</div>
+      <h2 class="sec-title">Off the Board</h2>
+
+      <div class="quote-block" style="margin-top:0;">
+        A quote I relate to — <br>"The world is a book, and those who do not explore are still on the cover page."
+      </div>
+
+      <p style="max-width:680px;">A few smaller, stranger details that round out the picture.</p>
+
+      <div class="fact-list">
+        <div class="fact-card">
+          <div class="fc-h">Go-to flavour</div>
+          Black currant ice cream, with chocolate a close second.
+        </div>
+        <div class="fact-card">
+          <div class="fc-h">Hidden skill</div>
+          I can trace a reference image freehand, almost exactly &mdash; give me something to look at, and it comes out near-identical.
+        </div>
+        <div class="fact-card">
+          <div class="fc-h">On screen</div>
+          I relate most to Shamsher "Patty" Pathania from <em>Fighter</em> &mdash; sharp skills, never quite fitting the standard mould.
+        </div>
+        <div class="fact-card">
+          <div class="fc-h">Small win, big lesson</div>
+          I held a strict two-month diet that dropped 4&ndash;5 kg &mdash; the real takeaway was the mental discipline that came with it.
+        </div>
+        <div class="fact-card">
+          <div class="fc-h">Instant skill unlock</div>
+          Communication &mdash; I believe real confidence and conversation can open almost any room.
+        </div>
+        <div class="fact-card">
+          <div class="fc-h">On the bucket list</div>
+          Getting a tattoo.
+        </div>
+      </div>
+
+      <div class="motto-block">
+        <div class="motto">"Success is getting what you want; happiness is wanting what you get."</div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <div class="fname">Pratham Arora &middot; Patty</div>
+  <p>Built for the KGTS Tech Team application &middot; <a href="mailto:swedish.pratham@gmail.com">swedish.pratham@gmail.com</a> &middot; <a href="tel:+917339813779">+91 73398 13779</a></p>
+</footer>
+
+</body>
+</html>
