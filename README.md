@@ -1,4 +1,4 @@
-# Patty's Portfolio — KGTS Tech Team Application
+# Pratham's Portfolio — KGTS Tech Team Application
 
 A single-page personal introduction site, built as part of my application to the **Tech Team of KGTS** (IIT Kharagpur's games & math puzzles society).
 
